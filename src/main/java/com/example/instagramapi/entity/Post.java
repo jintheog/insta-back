@@ -31,11 +31,6 @@ public class Post extends BaseTimeEntity{
 
 
     @Builder
-    public Post(Long id, String content, String imageUrl, User user) {
-        this.id = id;
-    }
-
-    @Builder
     public Post(String content, String imageUrl, User user) {
         this.content = content;
         this.imageUrl = imageUrl;

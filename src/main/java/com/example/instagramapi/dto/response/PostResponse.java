@@ -13,7 +13,7 @@ public class PostResponse {
     private String content;
     private String imageUrl;
     private LocalDateTime createdAt;
-    private UserResponse user;
+    private UserResponse author;
 
     private boolean liked;
     private long likeCount;
@@ -24,7 +24,7 @@ public class PostResponse {
                 .id(post.getId())
                 .content(post.getContent())
                 .imageUrl(post.getImageUrl())
-                .user(UserResponse.from(post.getUser()))
+                .author(UserResponse.from(post.getUser()))
                 .createdAt(post.getCreatedAt())
                 .liked(false)
                 .likeCount(0)
@@ -37,7 +37,7 @@ public class PostResponse {
                 .id(post.getId())
                 .content(post.getContent())
                 .imageUrl(post.getImageUrl())
-                .user(UserResponse.from(post.getUser()))
+                .author(UserResponse.from(post.getUser()))
                 .createdAt(post.getCreatedAt())
                 .liked(liked)
                 .likeCount(commentCount)
