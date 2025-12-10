@@ -74,23 +74,20 @@ public class PostController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(response));
     }
 
-    public List<CommentResponse> findByPostId(Long postId) {
-        if(!postRepository.existsById(postId)) {
-            throw new CustomException(ErrorCode.POST_NOT_FOUND);
-        }
-
-        List<Comment> comments = commentRepository.findByPostIdWithUser(postId);
-        return comments.stream()
-                .map(CommentResponse::from)
-                .toList();
-
-    }
-
     @GetMapping("/{id}/comments")
     public ResponseEntity<ApiResponse<List<CommentResponse>>> getComments(
             @PathVariable Long id
     ) {
         List<CommentResponse> response = commentService.findByPostId(id);
         return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @DeleteMapping("/{id}/comments/{commentId}")
+    public ResponseEntity<Void> deleteComment(
+            @PathVariable Long commentId,
+            @AuthenticationPrincipal CustomUserDetails userDetails
+    ) {
+        commentService.delete(commentId, userDetails.getId());
+        return ResponseEntity.noContent().build();
     }
 }
