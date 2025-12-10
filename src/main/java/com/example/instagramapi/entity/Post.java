@@ -21,13 +21,13 @@ public class Post extends BaseTimeEntity{
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private User use;
+    private User user;
 
     @Builder
     public Post(String content, String imageUrl, User user) {
         this.content = content;
         this.imageUrl = imageUrl;
-        this.use = user;
+        this.user = user;
     }
 
 
