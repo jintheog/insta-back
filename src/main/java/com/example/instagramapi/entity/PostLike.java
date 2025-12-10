@@ -1,9 +1,11 @@
 package com.example.instagramapi.entity;
 
+import com.example.instagramapi.dto.response.LikeResponse;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 
 @Entity
 @Table(name = "post_likes")
