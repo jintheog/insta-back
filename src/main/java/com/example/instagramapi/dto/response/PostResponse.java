@@ -40,8 +40,8 @@ public class PostResponse {
                 .author(UserResponse.from(post.getUser()))
                 .createdAt(post.getCreatedAt())
                 .liked(liked)
-                .likeCount(commentCount)
-                .commentCount(likeCount)
+                .likeCount(likeCount)
+                .commentCount(commentCount)
                 .build();
     }
 
