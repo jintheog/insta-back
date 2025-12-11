@@ -32,6 +32,6 @@ public interface FollowRepository extends JpaRepository<Follow, Long> {
 
     // 팔로잉 목록 (내가 팔로우 하는 사람들)
     @Query("SELECT f FROM Follow f JOIN FETCH f.following WHERE f.follower.id = :userId")
-    List<Follow> findFollwingsByFollowerId(@Param("userId") Long userId);
+    List<Follow> findFollowingsByFollowerId(@Param("userId") Long userId);
 
 }
