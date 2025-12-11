@@ -32,7 +32,7 @@ public class PostResponse {
                 .build();
     }
 
-    public static PostResponse from(Post post, boolean liked, long commentCount, long likeCount) {
+    public static PostResponse from(Post post, boolean liked, long likeCount, long commentCount) {
         return PostResponse.builder()
                 .id(post.getId())
                 .content(post.getContent())
